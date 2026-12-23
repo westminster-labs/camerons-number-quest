@@ -212,6 +212,21 @@ body[data-mode=title] #hud,body[data-mode=title] #mapui,body[data-mode=title] #c
 @media(min-width:900px) and (min-aspect-ratio:5/4){.lmain{flex-direction:row;align-items:stretch}.lstage{flex:1 1 62%;width:auto;min-height:0}.lpanel{flex:0 0 34%;overflow:auto}.ltxt{flex:1}}
 @media(max-height:520px) and (orientation:landscape){.lmain{flex-direction:row;align-items:stretch}.lstage{flex:1 1 58%;width:auto;min-height:0}.lpanel{flex:0 0 40%;overflow:auto}.ltxt{font-size:15px}}
 
+.spk{position:absolute;right:12px;top:10px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(124,245,208,.18);color:#1f6a5a;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.12)}.spk svg{width:26px;height:26px}.spk.on{background:#7cf5d0;color:#10302a}
+#card{position:relative}.qwrap{padding-right:52px}
+#talk{position:fixed}#talk .who{padding-right:48px}#talk .spk{top:8px;right:10px;width:40px;height:40px}
+.toast{position:fixed;left:50%;top:max(70px,calc(env(safe-area-inset-top) + 64px));transform:translateX(-50%);z-index:30;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:18px;background:linear-gradient(135deg,rgba(28,24,70,.94),rgba(20,52,64,.94));color:#fff;font:800 18px/1.15 "Baloo 2",system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 2px rgba(124,245,208,.5),0 0 30px rgba(124,245,208,.35);animation:tpop 3.2s ease forwards;max-width:92vw}
+.toast small{display:block;font-weight:600;font-size:13px;color:#a8f5e0;letter-spacing:.04em;text-transform:uppercase}
+.toast .bd{width:46px;height:46px;flex:none}
+@keyframes tpop{0%{opacity:0;transform:translate(-50%,-20px) scale(.8)}10%{opacity:1;transform:translate(-50%,0) scale(1.05)}16%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+.streak{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:26;pointer-events:none;font:900 clamp(34px,7vw,64px)/1 "Baloo 2",system-ui,sans-serif;color:#ffd77a;text-shadow:0 0 18px rgba(255,160,60,.9),0 4px 0 #8a3a10;animation:spop 1.3s ease forwards;white-space:nowrap;padding:14px 30px 12px;border-radius:30px;background:radial-gradient(ellipse at center,rgba(40,14,40,.88),rgba(40,14,40,.6) 70%,rgba(40,14,40,0))}
+.streak small{display:block;text-align:center;font-size:.42em;color:#fff;text-shadow:0 2px 0 #6a2a10}
+@keyframes spop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(.95)}}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.badge{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(124,245,208,.12);border:1px solid rgba(124,245,208,.35)}
+.badge svg{width:44px;height:44px;flex:none}.badge b{display:block;font-size:16px;line-height:1.1}.badge span{font-size:12.5px;opacity:.8;line-height:1.15;display:block}
+.badge>div{text-align:left}#card .ct{padding-right:54px}
+.badge.lk{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1);filter:grayscale(1);opacity:.55}
 .victory{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%);z-index:25;pointer-events:none;text-align:center;width:min(92vw,760px);animation:vpop 3s ease forwards}
 .victory small{display:block;font:800 clamp(16px,2.6vw,22px)/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9ff5e6;text-shadow:0 0 14px rgba(124,245,230,.7);margin-bottom:6px}
 .victory b{display:block;font:800 clamp(34px,7vw,64px)/1.05 "Baloo 2",system-ui,sans-serif;color:#ffd98a;background:linear-gradient(#fff6d0,#ffc04a 60%,#ff8a2a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #5a2a10) drop-shadow(0 0 22px rgba(255,180,80,.65));text-wrap:balance}
@@ -293,7 +308,7 @@ button.pill:active{box-shadow:0 2px 8px rgba(0,0,0,.35)}
 </div>
 <div id="learn" class="hide"><div id="lwrap"></div></div>
 <div id="titlescr" class="hide"><h1 class="tt"><span>Number</span><span>Quest</span><i class="tag">Cameron's</i></h1><div class="tm" id="tmenu" role="menu"></div><div class="tfoot">Made for Cameron · 2026</div></div>
-<div id="talk" class="hide" role="dialog"><div class="who" id="twho">Mumzy the Rainbow Mummy</div><p id="tp"></p><div class="row"><button class="go" id="tgo">Let's go!</button></div></div>
+<div id="talk" class="hide" role="dialog"><div class="who" id="twho">Mumzy the Rainbow Mummy</div><button class="spk" id="tspk" aria-label="Read aloud"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><p id="tp"></p><div class="row"><button class="go" id="tgo">Let's go!</button></div></div>
 <svg id="thief" class="hide" viewBox="0 0 84 84" aria-hidden="true"><path d="M20 40 C4 30 2 18 6 12 C12 22 16 24 24 30Z M64 40 C80 30 82 18 78 12 C72 22 68 24 60 30Z" fill="#4a1f70"/><circle cx="42" cy="46" r="24" fill="#8a3cc8"/><path d="M30 26 L24 8 L37 22Z M54 26 L60 8 L47 22Z" fill="#ffd23f"/><circle cx="34" cy="42" r="8" fill="#fff"/><circle cx="50" cy="42" r="8" fill="#fff"/><circle cx="36" cy="43" r="4" fill="#13243f"/><circle cx="52" cy="43" r="4" fill="#13243f"/><path d="M30 55 Q42 66 54 55Z" fill="#fff" stroke="#13243f" stroke-width="3" stroke-linejoin="round"/><path d="M60 60 l12 10 l-6 2z" fill="#e8413c"/></svg>
 <div id="ov" class="ov hide"><div class="card" id="card" role="dialog" aria-live="polite"></div></div>
 <script>
@@ -470,7 +485,7 @@ const GEN=[gAdd,gSub,gMul,gDiv,gFrac,gTime,gBig,gStar,gRead,gMoney,gData,gRead];
 
 /* ---------- save ---------- */
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')Object.assign(save,d)}catch(e){}}
-function store(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}if(typeof checkBadges==='function'&&started&&mode!=='title')checkBadges()}
 const sk=(w,l)=>`${w+1}-${l}`;
 const UNL={9:[0,5],10:[9,5]};
 const worldOpen=w=>save.all||w===0||w===8||w===11||!!save.stars[UNL[w]?sk(...UNL[w]):sk(w-1,5)];
@@ -909,7 +924,10 @@ function breathe(n=26,pow=1){const[mx,my]=mouthPos();for(let i=0;i<n;i++)parts.p
 
 /* ---------- rainbow mummy ---------- */
 function wrapStripes(x,y,w,h,off){c.save();rr(x,y,w,h,Math.min(w,h)/2.2);c.clip();c.fillStyle='#f6eedb';c.fillRect(x,y,w,h);const n=Math.ceil(h/7)+3;for(let i=0;i<n;i++){const yy=y-8+i*7.5,s=(i%2?4:-4);c.fillStyle=RB[(i+off)%6];c.globalAlpha=.8;poly([x-4,yy+s,x+w+4,yy-s,x+w+4,yy-s+5.5,x-4,yy+s+5.5]);c.globalAlpha=1;c.fillStyle='rgba(60,30,40,.18)';poly([x-4,yy+s+5.5,x+w+4,yy-s+5.5,x+w+4,yy-s+7,x-4,yy+s+7])}c.restore()}
-function mummy(x,y,talking,fade=1){
+function mummy(x,y,talking,fade=1){const w=L?WORLDS[L.w]:WORLDS[0];c.save();c.globalAlpha=fade;c.translate(x,y);
+  glow(0,-90,110,'#ff9fd0',.10);painted('mum',-80,-185,150,205,{rim:w.glow,warm:w.warm,rw:4},()=>mummy0(0,0,talking,1));
+  c.globalCompositeOperation='lighter';glow(-12,-132,12,'#b6ff6a',.5);glow(4,-132,12,'#b6ff6a',.5);c.restore()}
+function mummy0(x,y,talking,fade=1){
   c.save();c.globalAlpha=fade;c.translate(x,y);const fl=Math.sin(T*2.5)*3;
   c.fillStyle='rgba(0,0,0,.18)';ell(0,0,30,6);
   const st=Math.sin(T*5)*3;wrapStripes(-17,-36,15,36+st*.3,1);wrapStripes(2,-36,15,36-st*.3,4);
@@ -946,12 +964,45 @@ const FACTS=[
 const TALK={on:false,full:'',i:0,kind:'mumzy',voice:[620,780],last:0};
 function talkDone(){if(TALK.kind==='boss')bossGo();else if(TALK.kind==='owl'){hideTalk();storyCard()}else endTalk()}
 let lastFact=-1;function showTalk(){if(L&&L.intro&&L.intro.owl){owlTalk();return}let k;do{k=Math.floor(Math.random()*FACTS.length)}while(k===lastFact&&FACTS.length>1);lastFact=k;TALK.kind='mumzy';TALK.voice=[620,780];$('#twho').textContent='Mumzy the Rainbow Mummy';$('#tgo').textContent="Let's go!";$('#talk').classList.remove('bosstalk');TALK.full=`Hello, Doogoo! I'm Mumzy, the Rainbow Mummy. Here's a cool ant fact: ${FACTS[k]} Now go beat those questions!`;TALK.i=0;TALK.last=0;TALK.on=true;const t=$('#talk');t.classList.remove('hide');$('#tp').textContent='';snd(300,.3,'sine',.08,1.6)}
-function hideTalk(){TALK.on=false;$('#talk').classList.add('hide')}
+function hideTalk(){hush();TALK.on=false;$('#talk').classList.add('hide')}
 function endTalk(){if(!L||!L.intro)return;hideTalk();L.intro.ph='leave';burst(L.intro.x,GY-110,RB,24);snd(600,.25,'triangle',.08,1.5)}
 
 /* ---------- world bosses ---------- */
+/* ---------- painterly finish for big characters: offscreen render + light, rim, texture ---------- */
+const PFX={};
+function painted(key,bx,by,bw,bh,o,draw){
+  const m=c.getTransform(),s=Math.min(1.6,Math.max(.6,Math.hypot(m.a,m.b))),Wd=Math.ceil(bw*s),Ht=Math.ceil(bh*s);
+  let P0=PFX[key];if(!P0){P0=PFX[key]={a:document.createElement('canvas'),b:document.createElement('canvas')}}
+  for(const k of['a','b'])if(P0[k].width!==Wd||P0[k].height!==Ht){P0[k].width=Wd;P0[k].height=Ht}
+  const A=P0.a.getContext('2d'),Bc=P0.b.getContext('2d'),main=c;
+  A.setTransform(1,0,0,1,0,0);A.globalCompositeOperation='source-over';A.globalAlpha=1;A.clearRect(0,0,Wd,Ht);A.setTransform(s,0,0,s,-bx*s,-by*s);
+  c=A;try{draw()}finally{c=main}
+  A.setTransform(1,0,0,1,0,0);A.globalAlpha=1;A.globalCompositeOperation='source-atop';
+  // light from the moon (top right), cool shadow below, warm bounce from the ground
+  let g=A.createLinearGradient(Wd*.85,0,Wd*.2,Ht);g.addColorStop(0,'rgba(255,236,200,.22)');g.addColorStop(.35,'rgba(255,255,255,0)');g.addColorStop(.7,'rgba(18,14,56,.34)');g.addColorStop(1,'rgba(10,8,34,.55)');A.fillStyle=g;A.fillRect(0,0,Wd,Ht);
+  g=A.createLinearGradient(0,Ht,0,Ht*.7);g.addColorStop(0,ha(o.warm||'#ffb45c',.22));g.addColorStop(1,ha(o.warm||'#ffb45c',0));A.fillStyle=g;A.fillRect(0,Ht*.7,Wd,Ht*.3);
+  if(HTONE&&o.tex){A.globalAlpha=o.tex;A.fillStyle=A.createPattern(HTONE,'repeat');A.fillRect(0,0,Wd,Ht);A.globalAlpha=1}
+  // rim light: silhouette minus a copy pushed down-left leaves the top-right edges
+  Bc.setTransform(1,0,0,1,0,0);Bc.globalCompositeOperation='source-over';Bc.clearRect(0,0,Wd,Ht);Bc.drawImage(P0.a,0,0);
+  Bc.globalCompositeOperation='source-in';Bc.fillStyle=o.rim||'#9ff5e6';Bc.fillRect(0,0,Wd,Ht);
+  Bc.globalCompositeOperation='destination-out';const d=(o.rw||7)*s;Bc.drawImage(P0.a,-d,d*.8);
+  A.globalCompositeOperation='lighter';A.globalAlpha=o.ra??.85;A.drawImage(P0.b,0,0);A.globalAlpha=1;A.globalCompositeOperation='source-over';
+  if(o.aura)glow(bx+bw/2,by+bh*.55,Math.max(bw,bh)*.55,o.aura,o.auraA??.16);
+  c.drawImage(P0.a,bx,by,bw,bh);
+  if(o.flash>0){Bc.globalCompositeOperation='source-over';Bc.clearRect(0,0,Wd,Ht);Bc.drawImage(P0.a,0,0);Bc.globalCompositeOperation='source-in';Bc.fillStyle='#fff';Bc.fillRect(0,0,Wd,Ht);c.save();c.globalAlpha=o.flash;c.drawImage(P0.b,bx,by,bw,bh);c.restore()}
+}
+
 function heartP(x,y,s){c.beginPath();c.moveTo(x,y+s*.35);c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.35);c.bezierCurveTo(x-s*.5,y+s*.65,x,y+s*.8,x,y+s);c.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.65,x+s*.5,y+s*.35);c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.35);c.closePath()}
-function eyes(x,y,r,look=-1){c.fillStyle='#fff';circ(x,y,r);c.fillStyle='#13243f';circ(x+look*r*.3+Math.sin(T*3)*r*.12,y+Math.cos(T*2.3)*r*.12,r*.45);c.fillStyle='#fff';circ(x+look*r*.3-r*.12,y-r*.15,r*.14)}
+let EYEC='#4a8a5a';
+function eyes(x,y,r,look=-1){
+  const bl=((T+x*.013)%4.2)>4.05;let g=c.createRadialGradient(x-r*.3,y-r*.4,r*.1,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.7,'#f1ead8');g.addColorStop(1,'#bdb3a0');c.fillStyle=g;circ(x,y,r);
+  if(bl){c.strokeStyle='#13243f';c.lineWidth=Math.max(2,r*.18);c.beginPath();c.arc(x,y-r*.2,r*.85,.3,Math.PI-.3);c.stroke();return}
+  const px=x+look*r*.3+Math.sin(T*3)*r*.12,py=y+Math.cos(T*2.3)*r*.12;
+  g=c.createRadialGradient(px,py,r*.08,px,py,r*.58);g.addColorStop(0,'#fff6c0');g.addColorStop(.35,EYEC);g.addColorStop(1,'#10202a');c.fillStyle=g;circ(px,py,r*.56);
+  c.fillStyle='#0a0f1c';circ(px,py,r*.3);
+  c.fillStyle='rgba(20,16,40,.32)';c.beginPath();c.arc(x,y,r,Math.PI*1.08,Math.PI*1.92);c.closePath();c.fill();
+  c.fillStyle='#fff';circ(px-r*.2,py-r*.2,r*.15);c.globalAlpha=.7;circ(px+r*.18,py+r*.16,r*.07);c.globalAlpha=1;
+  c.strokeStyle='rgba(19,36,63,.55)';c.lineWidth=Math.max(1,r*.1);c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.stroke()}
 const BOSSES=[
  {name:'Buzzbelly the Bee',shout:'BZZZ!',top:200,m:[-80,-110],cols:['#ffd23f','#fff3a0','#ffb000'],draw(){
    const h=-110+Math.sin(T*3)*12;c.fillStyle='rgba(0,0,0,.18)';ell(0,0,50,8);c.save();c.translate(0,h);
@@ -1104,8 +1155,8 @@ function bossDragon(g){
   const pop=g.pop||0;if(pop>=1)return;const B=BOSSES[L.w]||BOSSES[6];
   const ak=Math.max(0,1-(T-(g.atk??-9))/.7),x=g.x+70-Math.sin(ak*Math.PI)*(L.w===2?20:90),hit=Math.max(0,1-(T-(g.hit||-9))*3);
   c.save();c.translate(x+Math.sin(T*40)*hit*6,GY);c.scale(1-pop,1-pop);
-  c.save();c.scale(.82,.82);B.draw(ak);
-  if(hit>.5&&Math.floor(T*24)%2){c.globalAlpha=.35;c.fillStyle='#fff';ell(0,-100,90,100);c.globalAlpha=1}
+  c.save();c.scale(.82,.82);const MW=WORLDS[L.w];EYEC=B.eye||'#4a8a5a';
+  painted('boss',-300,-350,520,410,{rim:MW.glow,warm:MW.warm,aura:B.cols[0],auraA:.13,flash:hit>.3&&Math.floor(T*24)%2?.55:0},()=>B.draw(ak));EYEC='#4a8a5a';
   c.restore();
   const mx=g.hpMax||3,hp=g.hp??mx,sz=26,y0=-B.top*.82-34;
   c.fillStyle='rgba(19,36,63,.75)';rr(-mx*sz/2-10,y0-8,mx*sz+20,sz+14,14);c.fill();
@@ -1362,38 +1413,78 @@ function drPlay(){
   rider(PL.x+PL.face*Math.sin(pa*Math.PI)*70-PL.face*Math.sin(hu*Math.PI)*40,PL.y-Math.sin(pa*Math.PI)*24,PL.face,PL.vx!==0||pa>0,pa>0,RSC);
   c.globalAlpha=1;
   if(hu>0&&Math.floor(T*20)%2){c.globalAlpha=.35;c.fillStyle='#e8413c';ell(PL.x-PL.face*30,PL.y-60,80,60);c.globalAlpha=1}
-  drParts();
+  drParts();drFloats();
   c.setTransform(DPR*S,0,0,DPR*S,0,oy*DPR*S);layer(w,1.5,640,(w,x,k)=>{if(hs(k,16)<.6)fgPiece(w,x,k)});
 }
 
 /* ---------- question card ---------- */
 const ov=$('#ov'),card=$('#card');
-function showCard(html){document.body.classList.add('carding');card.innerHTML=html;ov.classList.remove('hide');const f=card.querySelector('button');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true})}
-function hideCard(){document.body.classList.remove('carding');ov.classList.add('hide');ov.classList.remove('low');card.innerHTML=''}
-function qHtml(q){const long=q.t.replace(/<[^>]+>/g,'').length>40;const tx=q.c.some(a=>String(a).length>12);return `<div class="q${long?' long':''}">${q.t}</div>${q.v?`<div class="vis">${q.v}</div>`:''}
+function showCard(html){document.body.classList.add('carding');card.innerHTML=html;ov.classList.remove('hide');const f=card.querySelector('button:not(.spk)');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true})}
+function hideCard(){hush();document.body.classList.remove('carding');ov.classList.add('hide');ov.classList.remove('low');card.innerHTML=''}
+function qHtml(q){const long=q.t.replace(/<[^>]+>/g,'').length>40;const tx=q.c.some(a=>String(a).length>12);return `<button class="spk" data-act="say" aria-label="Read the question aloud">${SPKI}</button><div class="q qwrap${long?' long':''}">${q.t}</div>${q.v?`<div class="vis">${q.v}</div>`:''}
   <div class="ans${tx?' txt':''}">${q.c.map((a,i)=>`<button data-a="${String(a).replace(/"/g,'&quot;')}" data-k="${i+1}">${disp(a)}</button>`).join('')}</div>`}
 function ask(gt){
   if(L.asking||L.over)return;L.asking=true;keys.l=keys.r=0;padsOff();
   if(gt.boss){bossTalk(gt);return}
   const q=L.qs[L.qi]||GEN[L.w](L.l);if(!q.k&&!L.story&&!L.tricky)q.k=L.w+':'+L.l;L.cur={q,gt,tries:0};
-  showCard(`<div class="ct"><span>Question ${L.qi+1} of ${L.qs.length}${q.rev&&!L.tricky?' <span class="revtag">Tricky one!</span>':''}</span><span>${L.tricky?'Tricky ones':`World ${L.w+1}-${L.l}`}</span></div>${qHtml(q)}<div class="fb" id="fb">Tap the answer.</div>${storyBtn()}`);
+  showCard(`<div class="ct"><span>Question ${L.qi+1} of ${L.qs.length}${q.rev&&!L.tricky?' <span class="revtag">Tricky one!</span>':''}</span><span>${L.tricky?'Tricky ones':`World ${L.w+1}-${L.l}`}</span></div>${qHtml(q)}<div class="fb" id="fb">Tap the answer.</div>${storyBtn()}`);if(save.tts)setTimeout(sayQ,250);
 }
 function bossCard(){const B=L.boss,q=L.bq[B.i];if(!q.k&&!L.story&&!L.tricky)q.k=L.w+':'+(L.l>=4?5:L.l+1);B.end=performance.now()+(L.story?45000:30000);L.cur={q,gt:B.gt,tries:0,boss:true};
-  showCard(`<div class="boss"><div class="ct"><span>${BOSSES[L.w].name}: ${B.i+1} of ${L.bq.length}</span><span id="bt"></span></div><div class="timer"><i id="tb"></i></div>${qHtml(q)}<div class="fb" id="fb">Answer before the time runs out!</div>${storyBtn()}</div>`);ov.classList.add('low');bossTick()}
+  showCard(`<div class="boss"><div class="ct"><span>${BOSSES[L.w].name}: ${B.i+1} of ${L.bq.length}</span><span id="bt"></span></div><div class="timer"><i id="tb"></i></div>${qHtml(q)}<div class="fb" id="fb">Answer before the time runs out!</div>${storyBtn()}</div>`);ov.classList.add('low');bossTick();if(save.tts)setTimeout(sayQ,250)}
 function bossTick(){if(!L||!L.boss||L.over)return;if(!isFinite(L.boss.end)){const bt=document.getElementById('bt'),tb=document.getElementById('tb');if(bt)bt.textContent="Time's up!";if(tb)tb.style.width='0%';return}const tot=L.story?45000:30000,rem=Math.max(0,L.boss.end-performance.now());const tb=document.getElementById('tb'),bt=document.getElementById('bt');if(tb)tb.style.width=(rem/tot*100)+'%';if(bt)bt.textContent=Math.ceil(rem/1000)+' seconds left';if(rem<=0)bossTimeout()}
-function bossTimeout(){const B=L.boss,lv=L;if(L.cur&&L.cur.tries===0){track(L.cur.q,false);addMiss(L.cur.q)}B.end=Infinity;card.querySelectorAll('.ans button').forEach(b=>b.disabled=true);const fb=document.getElementById('fb');if(fb)fb.innerHTML=`<b>Time's up for this one!</b> ${BOSSES[L.w].name} attacks. Here comes a new question.`;L.mist++;bossAttack(B.gt);
+function bossTimeout(){const B=L.boss,lv=L;L.streak=0;if(L.cur&&L.cur.tries===0){track(L.cur.q,false);addMiss(L.cur.q)}B.end=Infinity;card.querySelectorAll('.ans button').forEach(b=>b.disabled=true);const fb=document.getElementById('fb');if(fb)fb.innerHTML=`<b>Time's up for this one!</b> ${BOSSES[L.w].name} attacks. Here comes a new question.`;L.mist++;bossAttack(B.gt);
   setTimeout(()=>{if(L!==lv||lv.over||lv.boss!==B||lv.lives<=0)return;const seen=new Set(lv.bq.map(q=>q.t)),hl=lv.l>=4?5:lv.l+1;let q,g=0;do{q=GEN[lv.w](hl);g++}while(seen.has(q.t)&&g<200);lv.bq[B.i]=q;bossCard()},1500)}
 function answer(btn){
   if(!L||!L.cur||btn.disabled||L.over)return;const{q,gt}=L.cur;
   if(btn.dataset.a===q.a){track(q,L.cur.tries===0);btn.classList.add('yes');card.querySelectorAll('.ans button').forEach(b=>b.disabled=true);
-    $('#fb').innerHTML=P(['Yes! ','Great job! ','You got it! ','Brilliant! '])+'<strong>'+disp(q.a)+'</strong>';sYes();
-    if(L.cur.boss){const B=L.boss;B.i++;L.patk=T;setTimeout(()=>{if(!L||L.over)return;gt.hit=T;gt.hp=Math.max(0,(gt.hp??1)-1);breathe(34,1.3);snd(160,.3,'sawtooth',.08,.5)},260);
+    $('#fb').innerHTML=P(['Yes! ','Great job! ','You got it! ','Brilliant! '])+'<strong>'+disp(q.a)+'</strong>';sYes();if(L.cur.tries===0)streakUp();else L.streak=0;
+    if(L.cur.boss){const B=L.boss;B.i++;L.patk=T;setTimeout(()=>{if(!L||L.over)return;gt.hit=T;gt.hp=Math.max(0,(gt.hp??1)-1);breathe(34,1.3);shake(7);snd(160,.3,'sawtooth',.08,.5)},260);
       if(B.i<L.bq.length){setTimeout(()=>{if(L&&L.boss===B&&!L.over)bossCard()},1000);return}
       setTimeout(()=>{if(!L||L.over)return;hideCard();L.boss=null;gt.done=true;L.safe=gt.x+150;L.asking=false;L.cur=null;victory(BOSSES[L.w].name);breathe(60,1.4);burst(gt.x+60,GY-90,['#3fae4a','#ffd23f','#ff8a2a','#fff'],40);snd(150,.5,'sawtooth',.08,3);save.coins+=10;$('#cn').textContent=save.coins;store();ui()},1000);return}
-    setTimeout(()=>{if(!L||L.over)return;hideCard();breathe();gt.done=true;L.qi++;L.safe=gt.x+100;L.asking=false;L.cur=null;burst(gt.x+32,GY-60,[WORLDS[L.w].acc,'#fff','#ffcf33'],22);save.coins+=2;$('#cn').textContent=save.coins;store();ui()},750);
-  }else{btn.classList.add('no');btn.disabled=true;L.mist++;L.cur.tries++;if(L.cur.tries===1)addMiss(q);sNo();$('#fb').innerHTML='<b>Not quite.</b> '+q.h;if(L.cur.boss)bossAttack(gt);else stealLife()}
+    setTimeout(()=>{if(!L||L.over)return;hideCard();breathe();gt.done=true;L.qi++;L.safe=gt.x+100;L.asking=false;L.cur=null;burst(gt.x+32,GY-60,[WORLDS[L.w].acc,'#fff','#ffcf33'],22);floatTxt(gt.x+32,GY-130,'+2 gems');save.coins+=2;$('#cn').textContent=save.coins;store();ui()},750);
+  }else{btn.classList.add('no');btn.disabled=true;L.mist++;L.cur.tries++;if(L.cur.tries===1)addMiss(q);sNo();L.streak=0;$('#fb').innerHTML='<b>Not quite.</b> '+q.h;if(L.cur.boss)bossAttack(gt);else stealLife()}
 }
-function victory(nm){const v=document.createElement('div');v.className='victory';v.innerHTML=`<small>Boss beaten!</small><b>You defeated ${nm}!</b>`;document.body.appendChild(v);for(let i=0;i<5;i++)snd(660+i*110,.2,'triangle',.08,0,.25+i*.09);setTimeout(()=>v.remove(),3000)}
+/* ---------- read aloud ---------- */
+const SPKI='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+let VOICE=null;function pickVoice(){try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>/en[-_](CA|US|GB)/i.test(x.lang)&&/female|samantha|google|natural/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const plain=s=>String(s).replace(/<br\s*\/?>/gi,'. ').replace(/<[^>]+>/g,' ').replace(/\*\*/g,'').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,' and ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/ - /g,' minus ').replace(/\s*=\s*\?/g,' equals what?').replace(/\?\s*$/,'?').replace(/¢/g,' cents').replace(/\s+/g,' ').trim();
+function speak(t){if(!('speechSynthesis' in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.rate=.92;u.pitch=1.05;if(VOICE)u.voice=VOICE;u.lang=VOICE?VOICE.lang:'en-US';speechSynthesis.speak(u);return true}catch(e){return false}}
+function hush(){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+function sayQ(){if(!L||!L.cur)return;const q=L.cur.q,ch=q.c.map(disp).map(plain);speak(q.t+'. Is it '+ch.slice(0,-1).join(', ')+', or '+ch[ch.length-1]+'?')}
+/* ---------- game feel: streaks, floating text, shake ---------- */
+let FLO=[];function floatTxt(x,y,t,col='#ffd77a'){FLO.push({x,y,t,col,l:1.1})}
+function drFloats(dt){for(const f of FLO){f.l-=DT;f.y-=48*DT;c.globalAlpha=Math.max(0,Math.min(1,f.l*2));pillTxt(f.t,f.x,f.y,22,'#2a1606',f.col)}c.globalAlpha=1;FLO=FLO.filter(f=>f.l>0)}
+function shake(m=8){try{cv.animate([{transform:'translate(0,0)'},{transform:`translate(${-m}px,${m*.5}px)`},{transform:`translate(${m}px,${-m*.4}px)`},{transform:`translate(${-m*.6}px,${-m*.3}px)`},{transform:`translate(${m*.4}px,${m*.3}px)`},{transform:'translate(0,0)'}],{duration:320,easing:'ease-out'})}catch(e){}}
+const FLAME='<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.12em"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3-1-3 0-6 1-9z" fill="#ff8a2a"/><path d="M12 11c.6 2 3 3 3 6a3 3 0 0 1-6 0c0-1.6 1-2.6 1.6-3.2.2 1 .7 1.5 1.2 1.5-.4-1.6 0-3 .2-4.3z" fill="#ffe07a"/></svg>';
+function streakUp(){L.streak=(L.streak||0)+1;const s=L.streak;if(s>(save.bestStreak||0))save.bestStreak=s;
+  if(s>=3){save.coins+=1;floatTxt(PL.x,PL.y-150,'+1 streak gem','#7cf5d0')}
+  if(s===3||s===5||s===7||s%5===0){const d=document.createElement('div');d.className='streak';d.innerHTML=`${FLAME} ${s} in a row!<small>${s>=10?'Unstoppable!':s>=7?'On fire!':s>=5?'Super streak!':'Nice streak!'}</small>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1400);for(let i=0;i<Math.min(6,s);i++)snd(700+i*90,.12,'triangle',.07,0,i*.06)}}
+/* ---------- badges ---------- */
+const bIcon=(c1,c2,glyph)=>`<svg viewBox="0 0 48 48" class="bd"><defs><radialGradient id="g${c1.slice(1)}" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></radialGradient></defs><path d="M24 2l5 4 6-1 2 6 6 3-2 6 3 5-5 4v6l-6 2-3 5-6-2-6 2-3-5-6-2v-6l-5-4 3-5-2-6 6-3 2-6 6 1z" fill="url(#g${c1.slice(1)})" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><text x="24" y="31" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="900" font-size="18" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".8">${glyph}</text></svg>`;
+const totStars=()=>Object.values(save.stars||{}).reduce((a,b)=>a+b,0),totQ=()=>Object.values(save.st||{}).reduce((a,s)=>a+(s[0]||0),0),nBoss=()=>Object.keys(save.bb||{}).length,anyStar=w=>[1,2,3,4,5].some(l=>(save.stars||{})[sk(w,l)]);
+const BADGES=[
+ ['first','First Step','Answer your first question.','#3cc46a','#a6f5b8','1',()=>totQ()>=1],
+ ['boss1','Dragon Rider','Beat your first boss.','#e8413c','#ffb0a0','B',()=>nBoss()>=1],
+ ['boss5','Boss Buster','Beat 5 different bosses.','#c2338a','#ffa0d8','5',()=>nBoss()>=5],
+ ['bossall','Legend of the Realm','Beat all 12 bosses.','#b8860b','#ffe680','12',()=>nBoss()>=12],
+ ['st5','Super Streak','Get 5 right in a row.','#ff8a2a','#ffd77a','5x',()=>(save.bestStreak||0)>=5],
+ ['st10','Unstoppable','Get 10 right in a row.','#d0402a','#ffb36a','10',()=>(save.bestStreak||0)>=10],
+ ['perfect','Flawless','Clear a level with no mistakes.','#2a8ad0','#a0e0ff','0',()=>(save.perfect||0)>=1],
+ ['s30','Star Collector','Earn 30 stars.','#d0a020','#fff0a0','30',()=>totStars()>=30],
+ ['s100','Superstar','Earn 100 stars.','#c08000','#ffe060','100',()=>totStars()>=100],
+ ['g100','Gem Hoarder','Have 100 gems at once.','#16a8a0','#a0fff0','G',()=>save.coins>=100],
+ ['shop','Looking Sharp','Buy something in the gem shop.','#8a5cf0','#d8c0ff','$',()=>Object.keys(save.own||{}).length>=1],
+ ['read','Bookworm','Clear a Story Library level.','#5a3ab0','#c8b0ff','R',()=>anyStar(8)],
+ ['plant','Green Thumb','Clear a Sprout Greenhouse level.','#3a9a3a','#c8ff9a','P',()=>anyStar(11)],
+ ['tricky','Brain Grower','Finish a Tricky ones practice.','#e05a8a','#ffc0d8','?',()=>!!save.trk],
+ ['days3','Regular Hero','Play on 3 different days.','#3a6ad0','#b0c8ff','3d',()=>Object.keys(save.days||{}).length>=3],
+ ['q500','Math Machine','Answer 500 questions.','#506070','#c8d8e8','500',()=>totQ()>=500]];
+function checkBadges(silent){save.badges=save.badges||{};const fresh=[];for(const b of BADGES)if(!save.badges[b[0]]&&b[6]()){save.badges[b[0]]=Date.now();fresh.push(b)}
+  if(fresh.length){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}if(!silent)fresh.forEach((b,i)=>setTimeout(()=>badgeToast(b),i*1800))}}
+function badgeToast(b){const d=document.createElement('div');d.className='toast';d.innerHTML=`${bIcon(b[3],b[4],b[5])}<div><small>Badge unlocked</small>${b[1]}</div>`;document.body.appendChild(d);for(let i=0;i<3;i++)snd(880+i*220,.15,'triangle',.07,0,i*.1);setTimeout(()=>d.remove(),3300)}
+function badges(){checkBadges(true);const n=Object.keys(save.badges||{}).length;showCard(`<h2>Badges</h2><p class="sm">${n} of ${BADGES.length} unlocked. Best streak: ${save.bestStreak||0} in a row.</p><div class="bgrid">${BADGES.map(b=>`<div class="badge${save.badges&&save.badges[b[0]]?'':' lk'}">${bIcon(b[3],b[4],b[5])}<div><b>${b[1]}</b><span>${b[2]}</span></div></div>`).join('')}</div><div class="row dzfoot"><button class="go" data-act="close">Done</button></div>`)}
+function victory(nm){save.bb=save.bb||{};if(L)save.bb[L.w]=1;const v=document.createElement('div');v.className='victory';v.innerHTML=`<small>Boss beaten!</small><b>You defeated ${nm}!</b>`;document.body.appendChild(v);for(let i=0;i<5;i++)snd(660+i*110,.2,'triangle',.08,0,.25+i*.09);setTimeout(()=>v.remove(),3000)}
 function livesUI(pop){const el=$('#lives');el.innerHTML=`<span class="lc">${L.lives}</span>`+Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<L.lives?'':'gone'}${pop&&i===L.lives?' pop':''}"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>`).join('')}
 function stealLife(){
   const lv=L,t=$('#thief'),hr=$('#lives').getBoundingClientRect(),tx=hr.left+hr.width/2-42,ty=hr.top+hr.height/2-30;
@@ -1405,7 +1496,7 @@ function stealLife(){
 }
 function bossAttack(gt){const lv=L;gt.atk=T;snd(90,.5,'sawtooth',.09,.6);
   setTimeout(()=>{if(L!==lv||lv.over)return;const B=BOSSES[lv.w],bx=gt.x+70+B.m[0]-60,by=GY+B.m[1];for(let i=0;i<34;i++)parts.push({x:bx,y:by,vx:-(300+Math.random()*360),vy:(Math.random()-.5)*150,l:.45+Math.random()*.3,col:P(B.cols),r:6+Math.random()*8,g:-40})},220);
-  setTimeout(()=>{if(L!==lv||lv.over)return;lv.hurt=T;lv.lives=Math.max(0,lv.lives-1);livesUI(true);snd(260,.3,'square',.07,.5);if(lv.lives<=0)setTimeout(()=>fail('lives'),700)},520)}
+  setTimeout(()=>{if(L!==lv||lv.over)return;lv.hurt=T;shake(10);lv.lives=Math.max(0,lv.lives-1);livesUI(true);snd(260,.3,'square',.07,.5);if(lv.lives<=0)setTimeout(()=>fail('lives'),700)},520)}
 function fail(kind){
   if(!L||L.over)return;const wasBoss=!!L.boss,nm=BOSSES[L.w].name;L.over=true;ov.classList.remove('low');L.boss=null;L.cur=null;if(AC)setMusic();hideTalk();snd(180,.6,'sawtooth',.08,.4);
   const head=kind==='time'?"Time's up!":'Out of hearts!';
@@ -1423,9 +1514,9 @@ function retryBoss(){
 }
 card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy){buy(b.dataset.buy,b.dataset.ck||(dzTab==='shop'?'dragonC':{hat:'hatC',shirt:'shirtC',pants:'pantsC',dragon:'dragonC'}[dzTab]));dressUp();return}if(b.dataset.g!=null){snd(520,.08,'triangle',.06);b.dataset.g==='1'?report():settings();return}if(b.dataset.set){const[k,v]=b.dataset.set.split(':');save.av[k]=k==='skin'?+v:v;store();snd(700,.06,'triangle',.06);dressUp();return}if(b.dataset.tab){dzTab=b.dataset.tab;dressUp();return}if(b.dataset.a!=null)answer(b);else if(b.dataset.act)act(b.dataset.act)});
 function finish(){
-  if(L.tricky){L.done=true;save.coins+=15;store();$('#cn').textContent=save.coins;for(let i=0;i<4;i++)snd(520+i*130,.18,'triangle',.1,0,i*.11);const left=missList().length;
+  if(L.tricky){L.done=true;save.trk=1;save.coins+=15;store();$('#cn').textContent=save.coins;for(let i=0;i<4;i++)snd(520+i*130,.18,'triangle',.1,0,i*.11);const left=missList().length;
     showCard(`<h2>Tricky ones practised!</h2><div class="stars"><b>★</b><b>★</b><b>★</b></div><p>${L.mist?`You fixed ${L.mist} wrong ${L.mist===1?'try':'tries'} along the way. That's how brains grow!`:'Not a single mistake. Those tricky ones are not so tricky any more!'} <b>+15 bonus gems.</b></p><p class="sm">${left?`${left} tricky ${left===1?'type is':'types are'} still on the list.`:'The tricky list is all clear!'}</p><div class="row"><button class="go alt" data-act="wmap">World map</button>${left?'<button class="go" data-act="tricky">Practise again</button>':''}</div>`);return}
-  L.done=true;const ob=WORLDS.map((_,i)=>worldOpen(i)),st=L.mist<=1?3:L.mist<=3?2:1,key=sk(L.w,L.l),first=!save.stars[key];save.stars[key]=Math.max(save.stars[key]||0,st);store();
+  L.done=true;if(!L.mist)save.perfect=(save.perfect||0)+1;const ob=WORLDS.map((_,i)=>worldOpen(i)),st=L.mist<=1?3:L.mist<=3?2:1,key=sk(L.w,L.l),first=!save.stars[key];save.stars[key]=Math.max(save.stars[key]||0,st);store();
   const nw=WORLDS.map((_,i)=>i).filter(i=>!ob[i]&&worldOpen(i));L.newW=nw;for(let i=0;i<4;i++)snd(520+i*130,.18,'triangle',.1,0,i*.11);
   const worldDone=L.l===5,nxt=L.w+1<8?WORLDS[L.w+1]:null;
   let msg=`${L.qs.length+L.bq.length} questions answered and ${BOSSES[L.w].name} beaten`+(L.mist?`, ${L.mist} wrong ${L.mist===1?'try':'tries'} fixed along the way.`:' with no mistakes!');
@@ -1446,6 +1537,10 @@ function act(a){
   else if(a==='lvmap'){hideCard();setLevels(L.w,L.l<5?L.l:4)}
   else if(a==='world'){hideCard();save.at=L.newW&&L.newW.length?L.newW[0]:Math.min(WORLDS.length-1,L.w+1);store();setMap()}
   else if(a==='close'){hideCard();ui()}
+  else if(a==='say'){sayQ()}
+  else if(a==='saystory'){if(L&&L.story)speak(L.story.title+'. '+L.story.text)}
+  else if(a==='badges'){badges()}
+  else if(a==='tts'){save.tts=!save.tts;store();settings();if(save.tts)speak('I will read the questions out loud.');}
   else if(a==='storyok'){hideCard();endTalk()}
   else if(a==='story'){const b=document.getElementById('sbx'),bt=card.querySelector('.rbtn');if(b){const on=b.classList.toggle('hide');if(bt)bt.textContent=on?'Read the '+RW()+' again':'Hide the '+RW();if(!on)b.scrollIntoView({block:'nearest'})}snd(660,.08,'triangle',.05)}
   else if(a==='mus'){save.music=save.music===false;store();audioCtx();setMusic();settings()}
@@ -1461,8 +1556,9 @@ function refreshNodes(){if(mode==='map')MAP.nodes.forEach((n,i)=>n.open=worldOpe
 function settings(confirmReset){
   const tg=(on,a,l)=>`<button class="tg" aria-pressed="${on}" data-act="${a}" aria-label="${l}"></button>`,row=(t,d,ctl)=>`<div class="set"><div><strong>${t}</strong>${d?`<div class="sm">${d}</div>`:''}</div>${ctl}</div>`;
   showCard(`<h2>Settings</h2>
-  <section class="grp"><h3>Sound</h3>${row('Music','A calm tune for each world, faster for bosses.',tg(save.music!==false,'mus','Music'))}${row('Sound effects','Jumps, gems and answers.',tg(save.sound,'snd','Sound effects'))}</section>
+  <section class="grp"><h3>Sound</h3>${row('Music','A calm tune for each world, faster for bosses.',tg(save.music!==false,'mus','Music'))}${row('Sound effects','Jumps, gems and answers.',tg(save.sound,'snd','Sound effects'))}${row('Read questions aloud','A voice reads each question and its answers. Tap the speaker button any time.',tg(!!save.tts,'tts','Read questions aloud'))}</section>
   <section class="grp"><h3>Gameplay</h3>${row('Open every world','For grown-ups: skip ahead to any world or level.',tg(save.all,'all','Open every world'))}</section>
+  <section class="grp"><h3>Badges</h3>${row('My badges',`${Object.keys(save.badges||{}).length} of ${BADGES.length} unlocked.`,'<button class="go alt sm2" data-act="badges">Open</button>')}</section>
   <section class="grp"><h3>Grown-ups</h3>${row('Report card','Time played, accuracy by topic and tricky spots.','<button class="go alt sm2" data-act="gate">Open</button>')}</section>
   <section class="grp"><h3>Progress<span class="cur">★ ${Object.values(save.stars).reduce((a,b)=>a+b,0)} · ${save.coins} gems</span></h3>${mode!=='title'?row('Title screen','Go back to the start menu.','<button class="go alt sm2" data-act="title">Open</button>'):''}${row('Start over','Clears stars and gems on this device.',confirmReset?'<button class="go sm2 danger" data-act="reset2">Yes, clear</button>':'<button class="go alt sm2" data-act="reset">Reset</button>')}</section>
   <div class="row dzfoot"><button class="go" data-act="close">Done</button></div>`);
@@ -1483,7 +1579,7 @@ function ui(){
 }
 function enter(){if(MAP.q.length)return;const n=MAP.nodes[MAP.cur];if(!n.open)return;snd(520,.1,'triangle');if(mode==='map')setLevels(MAP.cur);else startLevel(MAP.w,n.l)}
 $('#go').addEventListener('click',enter);
-$('#tgo').addEventListener('click',talkDone);
+$('#tgo').addEventListener('click',talkDone);$('#tspk').addEventListener('click',e=>{e.stopPropagation();speak(TALK.full)});
 $('#tp').addEventListener('click',()=>{TALK.i=TALK.full.length;$('#tp').textContent=TALK.full});
 $('#ml').addEventListener('click',()=>walkTo((MAP.q.length?MAP.q[MAP.q.length-1]:MAP.cur)-1));
 $('#mr').addEventListener('click',()=>walkTo((MAP.q.length?MAP.q[MAP.q.length-1]:MAP.cur)+1));
@@ -1657,12 +1753,13 @@ function rq(x){return Q(x[0],x[1],x[2],RHINT)}
 function gRead(){const s=L&&L.story||STORIES[0];return rq(P([...s.q,...s.b]))}
 function storyHtml(s){return `<div class="story"><div class="stt">${s.title}</div><p>${s.text.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p></div>`}
 function storyBtn(){return L&&L.story?`<div class="storybox hide" id="sbx">${storyHtml(L.story)}</div><button class="go alt sm2 rbtn" data-act="story">Read the ${RW()} again</button>`:''}
-function storyCard(){showCard(`<div class="ct"><span>${L.w===11?'Plant facts':'Story time'}</span><span>World ${L.w+1}-${L.l}</span></div><h2>${L.story.title}</h2>${storyHtml(L.story).replace('<div class="stt">'+L.story.title+'</div>','')}<p class="sm">The questions in this level are all about this ${L.w===11?'lesson':'story'}. You can read it again any time.</p><div class="row"><button class="go" data-act="storyok">I'm ready!</button></div>`)}
+function storyCard(){showCard(`<div class="ct"><span>${L.w===11?'Plant facts':'Story time'}</span><span>World ${L.w+1}-${L.l}</span></div><button class="spk" data-act="saystory" aria-label="Read it aloud">${SPKI}</button><h2 class="qwrap">${L.story.title}</h2>${storyHtml(L.story).replace('<div class="stt">'+L.story.title+'</div>','')}<p class="sm">The questions in this level are all about this ${L.w===11?'lesson':'story'}. You can read it again any time.</p><div class="row"><button class="go" data-act="storyok">I'm ready!</button></div>`)}
 function owlTalk(){TALK.kind='owl';TALK.voice=[440,560];$('#twho').textContent='Professor Hoot';$('#tgo').textContent=L.w===11?'Read the lesson':'Read the story';$('#talk').classList.remove('bosstalk');
   TALK.full=L.w===11?`Hoo-hoo! Professor Hoot here. I flew over from the library to teach you about ${L.story.topic}. Read it carefully, because every question in this level is about it!`:`Hoo-hoo! Professor Hoot here, the wisest owl in the library. Today's story is about ${L.story.topic}. Read it carefully, because every question in this level is about it!`;TALK.i=0;TALK.last=0;TALK.on=true;$('#talk').classList.remove('hide');$('#tp').textContent='';snd(520,.2,'sine',.07,1.4)}
-function owl(x,y,talking,fade=1){c.save();c.globalAlpha=fade;c.translate(x,y);const hov=Math.sin(T*3)*6,fl=Math.sin(T*14);
+function owl(x,y,talking,fade=1){const w=L?WORLDS[L.w]:WORLDS[8];c.save();c.globalAlpha=fade;c.translate(x,y);glow(0,-86+Math.sin(T*3)*6,90,'#ffd98a',.22);
+  painted('owl',-75,-160,150,175,{rim:w.glow,warm:w.warm,rw:4},()=>owl0(0,0,talking,1));c.restore()}
+function owl0(x,y,talking,fade=1){c.save();c.globalAlpha=fade;c.translate(x,y);const hov=Math.sin(T*3)*6,fl=Math.sin(T*14);
   c.fillStyle='rgba(0,0,0,.22)';ell(0,0,30,6);c.translate(0,-36+hov);
-  glow(0,-50,90,'#ffd98a',.22);
   for(const s of[-1,1]){c.save();c.translate(s*26,-48);c.rotate(s*(.5+fl*.35));c.fillStyle='#7a5234';ell(s*14,0,22,11);c.fillStyle='#5a3a22';for(let i=0;i<3;i++)ell(s*(20+i*5),4,6,3);c.restore()}
   c.fillStyle='#8a5e3a';ell(0,-44,32,38);c.fillStyle=shadeOver(-30,-80,30,-6,.35,.2);ell(0,-44,32,38);
   c.fillStyle='#f0d9b0';ell(0,-30,20,24);c.strokeStyle='rgba(120,80,40,.5)';c.lineWidth=1.4;for(let r=0;r<3;r++)for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(i*9-4,-38+r*9);c.lineTo(i*9,-34+r*9);c.lineTo(i*9+4,-38+r*9);c.stroke()}
@@ -2117,7 +2214,7 @@ function frame(ts){
 let started=false;
 function start(data){
   if(started)return;started=true;
-  if(data&&data.save)Object.assign(save,data.save);else load();
+  if(data&&data.save)Object.assign(save,data.save);else load();try{checkBadges(true)}catch(e){}
   const av=Object.assign({},AVD,save.av&&typeof save.av==='object'?save.av:{});for(const k of Object.keys(OPT))if(!OPT[k].includes(av[k]))av[k]=AVD[k];for(const k of['hatC','shirtC','pantsC','dragonC'])if(!COLS[av[k]])av[k]=AVD[k];if(!HAIRC[av.hairC])av.hairC=AVD.hairC;if(!SKIN[av.skin])av.skin=AVD.skin;for(const k of['hat','trail',...CKEYS])if(!owned(k,av[k]))av[k]=AVD[k];save.av=av;
   resize();setMap();showTitle();requestAnimationFrame(frame);
 }
